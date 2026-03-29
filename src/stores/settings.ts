@@ -4,7 +4,6 @@ import type { AppSettings } from "../types";
 const defaults: AppSettings = {
   use24Hour: true,
   showSeconds: true,
-  alarms: [],
 };
 
 const settings = ref<AppSettings>({ ...defaults });

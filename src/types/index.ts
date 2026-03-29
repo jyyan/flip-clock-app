@@ -1,13 +1,13 @@
+export type RepeatType = "once" | "daily" | "weekdays" | "custom";
+
 export interface Alarm {
   id: string;
-  hour: number;
-  minute: number;
-  enabled: boolean;
+  time: { hour: number; minute: number };
   label: string;
-  repeat: WeekDay[];
+  enabled: boolean;
+  repeat: RepeatType;
+  days: readonly number[]; // 0=Sun, 1=Mon, ..., 6=Sat
 }
-
-export type WeekDay = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
 
 export interface CountdownState {
   hours: number;
@@ -18,15 +18,9 @@ export interface CountdownState {
   remainingSeconds: number;
 }
 
-export interface FlipCardProps {
-  current: string;
-  previous: string;
-}
-
 export type AppMode = "clock" | "countdown" | "alarm";
 
 export interface AppSettings {
   use24Hour: boolean;
   showSeconds: boolean;
-  alarms: Alarm[];
 }
