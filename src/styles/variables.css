@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Card colors */
+  --bg-card: #2a2a3c;
+  --bg-card-top: #30304a;
+  --bg-card-bottom: #252538;
+  --text-digit: #f0f0f0;
+  --card-divider: rgba(0, 0, 0, 0.5);
+  --card-divider-shadow: rgba(0, 0, 0, 0.25);
+  --card-radius: 12px;
+  --card-width: 80px;
+  --card-height: 120px;
+  --digit-size: 72px;
+  --flip-duration: 600ms;
+  --flip-easing: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  /* App colors */
+  --bg-app: #1a1a2e;
+  --accent-color: #0f3460;
+  --accent-highlight: #e94560;
+  --text-primary: #d0d0d0;
+  --text-secondary: #808098;
+  --surface-color: #1a1a2e;
+  --surface-elevated: #16213e;
+  --border-color: rgba(255, 255, 255, 0.1);
+
+  /* Layout */
+  --topbar-height: 40px;
+  --content-padding: 20px;
+}

@@ -1,0 +1,169 @@
+/* ===== FlipCard: Pure CSS 3D flip animation ===== */
+
+.flip-card {
+  position: relative;
+  width: var(--card-width);
+  height: var(--card-height);
+  perspective: 300px;
+  border-radius: var(--card-radius);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ---- Shared half-card styles ---- */
+.flip-card__upper-static,
+.flip-card__lower-static,
+.flip-card__flip-front,
+.flip-card__flip-back {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+/* Shared span: full card height, text centered vertically via line-height */
+.flip-card__upper-static span,
+.flip-card__lower-static span,
+.flip-card__flip-front span,
+.flip-card__flip-back span {
+  display: block;
+  width: 100%;
+  height: var(--card-height);
+  line-height: var(--card-height);
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: var(--digit-size);
+  font-weight: 700;
+  color: var(--text-digit);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 1. Upper static: new digit, top half ---- */
+.flip-card__upper-static {
+  top: 0;
+  background: var(--bg-card-top);
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+  z-index: 1;
+}
+/* span: no transform — container clips to top 50%, showing upper half of digit */
+
+/* ---- 2. Lower static: old digit, bottom half ---- */
+.flip-card__lower-static {
+  bottom: 0;
+  background: var(--bg-card-bottom);
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  z-index: 1;
+}
+/* span: shift up by 50% of its own height (= half card height) to show lower half */
+.flip-card__lower-static span {
+  transform: translateY(-50%);
+}
+
+/* ---- 3. Flip front: old digit top half, folds down 0° → -90° ---- */
+.flip-card__flip-front {
+  top: 0;
+  background: var(--bg-card-top);
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+  transform-origin: bottom center;
+  transform: rotateX(0deg);
+  z-index: 3;
+}
+/* span: same as upper-static, no transform */
+
+/* Shadow overlay (darkens as it folds) */
+.flip-card__flip-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  opacity: 0;
+}
+
+/* ---- 4. Flip back: new digit bottom half, unfolds 90° → 0° ---- */
+.flip-card__flip-back {
+  bottom: 0;
+  background: var(--bg-card-bottom);
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  transform-origin: top center;
+  transform: rotateX(90deg);
+  z-index: 2;
+}
+.flip-card__flip-back span {
+  transform: translateY(-50%);
+}
+
+/* Light highlight (flashes when back panel lands) */
+.flip-card__flip-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  opacity: 0;
+}
+
+/* ---- Center divider line ---- */
+.flip-card__divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: var(--card-divider);
+  box-shadow: 0 1px 2px var(--card-divider-shadow);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ===== Animation trigger ===== */
+
+.flip-card.is-flipping .flip-card__flip-front {
+  animation: flip-front-down var(--flip-duration) var(--flip-easing) forwards;
+}
+
+.flip-card.is-flipping .flip-card__flip-front::after {
+  animation: shadow-in calc(var(--flip-duration) / 2) ease-in forwards;
+}
+
+.flip-card.is-flipping .flip-card__flip-back {
+  animation: flip-back-up var(--flip-duration) var(--flip-easing) forwards;
+  animation-delay: calc(var(--flip-duration) / 2);
+}
+
+.flip-card.is-flipping .flip-card__flip-back::after {
+  animation: highlight-fade calc(var(--flip-duration) / 2) ease-out forwards;
+  animation-delay: calc(var(--flip-duration) / 2);
+}
+
+/* ---- Keyframes ---- */
+
+@keyframes flip-front-down {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
+}
+
+@keyframes flip-back-up {
+  0% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+@keyframes shadow-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes highlight-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
