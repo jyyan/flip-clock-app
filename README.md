@@ -55,6 +55,14 @@ A retro-style flip clock desktop app built with **Tauri 2**, **Vue 3**, and **Ty
 - [pnpm](https://pnpm.io/)
 - [Rust](https://rustup.rs/)
 
+#### Linux (Ubuntu 22.04)
+
+Install the required system dependencies:
+
+```bash
+sudo apt install libglib2.0-dev libgtk-3-dev libwebkit2gtk-4.1-dev libjavascriptcoregtk-4.1-dev librsvg2-dev libssl-dev libayatana-appindicator3-dev
+```
+
 ### Install & Run
 
 ```bash
